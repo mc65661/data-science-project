@@ -1,0 +1,21 @@
+# Keep competition inputs and local output out of version control.
+train.csv
+test.csv
+data_description.txt
+sample_submission.csv
+lightgbm_final_submission.csv
+/data/
+/output/
+
+# Ignore local environments and editor artifacts.
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.env
+*.py[cod]
+*.swp
+*.tmp

@@ -1,0 +1,23 @@
+# Competition inputs and local generated results
+train.csv
+test.csv
+data_description.txt
+sample_submission.csv
+lightgbm_final_submission.csv
+/data/
+/output/
+
+# Python, Jupyter and editor caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+.env

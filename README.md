@@ -1,28 +1,42 @@
-# Iris Petal Measurements: An Exploratory Analysis
+# Yu Yishan’s Data Science Projects
 
-## Problem / Research Question
-This project examines how petal length and width differ among the three Iris species (setosa, versicolor, virginica), and how clearly these measurements separate the species in visualizations.
+University of Macau · Master of Data Science – Marketing Analytics
 
-## Dataset Source and Usage Permissions
-The analysis uses the built-in Iris dataset from scikit-learn (`sklearn.datasets.load_iris`). It contains 150 flowers, with 50 observations for each species. 
-- **Source:** UCI Machine Learning Repository (DOI: 10.24432/C56C76). 
-- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), allowing sharing and adaptation with attribution.
-- **Permissions:** No personal or restricted data is included. The notebook loads the dataset directly from scikit-learn, so no external CSV download is required.
+[Personal portfolio](https://mc65661.github.io/data-science-portfolio/)
 
-## Methods and Tools
-- **Python 3**
-- **pandas:** For organizing data and calculating species averages.
-- **matplotlib:** For generating the box plot and scatter plot.
-- **scikit-learn:** For loading the dataset.
-This project focuses on exploratory data analysis (EDA) and visualization, rather than training a predictive model.
+## Featured semester project
 
-## Key Findings and One Limitation
-- **Key Findings:** Setosa has the shortest and narrowest petals on average (mean length: 1.462 cm; width: 0.246 cm). Versicolor (length: 4.260 cm; width: 1.326 cm) and virginica (length: 5.552 cm; width: 2.026 cm) are larger but overlap in part. Longer petals generally accompany wider petals, and petal length is a strong discriminator.
-- **Limitation:** The dataset is very small (150 samples) and controlled, so the findings may not generalize to other iris species or flowers grown under different real-world conditions.
+**LightGBM-Based House Price Prediction in Ames, Iowa** is a CISC7204 Team 04 project on historical residential sale prices. It asks how a LightGBM model with engineered housing features compares with regression baselines on the same five folds. I served as Team Scribe, preparing the first meeting minutes, organizing references, maintaining the shared version record and preparing the closing presentation section.
 
-## Instructions for Running the Analysis
-1. Clone this repository or download it as a ZIP file and extract it.
-2. Ensure you have Python 3 installed. Open Terminal (or Anaconda Prompt) in the project folder.
-3. Install dependencies: `pip install -r requirements.txt` (use `pip3` on Mac if needed).
-4. Open Jupyter Notebook: `jupyter notebook`.
-5. Open `iris_analysis.ipynb` and run all cells from top to bottom. The script will display the data preview, species averages, and generate the two visualizations (`petal_length_boxplot.png` and `petal_scatter.png`).
+| Selected model | Mean five-fold log RMSE | Pooled OOF log RMSE |
+|---|---:|---:|
+| Rich features + Extra Trees LightGBM | 0.12473 | 0.12568 |
+
+The scores support model selection on the 1,460 labelled sales. The mean fold error is 7.97% lower than the ordinal LightGBM baseline and 10.49% lower than the linear model. The study uses 2006–2010 records from one city and leaves independent validation open.
+
+![Distribution of training sale prices before and after log1p transformation](ames-housing/results/figures/eda_02_target_distribution.png)
+
+The raw prices are right-skewed. The log scale reduces skewness and is the scale used for model selection.
+
+![Development errors by actual price quartile for the baseline and selected LightGBM models](ames-housing/results/figures/lgbm_09_price_group_errors.png)
+
+The highest-priced quartile has the largest dollar MAE. The lowest-priced quartile has the largest log RMSE. These group results come from the development split.
+
+![Five-fold comparison of the selected model and reference configurations](ames-housing/results/figures/lgbm_16_full_data_audit.png)
+
+The full-data audit compares fold means and shows how scores vary across identical folds. The result supports selecting a model within this dataset.
+
+![TreeSHAP feature importance and signed contributions for 300 unlabelled test records](ames-housing/results/figures/lgbm_21_final_treeshap_summary.png)
+
+`QualityTotalSF` had the largest mean absolute model contribution in the selected test subset. The chart explains fitted predictions and has no causal interpretation.
+
+- [Project methods, all four figures, data access and run instructions](ames-housing/README.md)
+- [Semester project materials and where to find them](ames-housing/MATERIALS.md)
+- [My individual contributions](ames-housing/CONTRIBUTIONS.md)
+- [Full 24-configuration comparison](ames-housing/results/full_cv_final_model_comparison.csv)
+
+For the Ames notebooks, use the dependencies in [`ames-housing/requirements.txt`](ames-housing/requirements.txt) and follow the [run sequence](ames-housing/README.md#installation-and-execution).
+
+## Earlier project
+
+[Iris Petal Measurements](IRIS.md) explores how petal length and width differ among three species. The original [notebook](iris_analysis.ipynb), [box plot](petal_length_boxplot.png), [scatter plot](petal_scatter.png) and [Iris dependencies](requirements.txt) remain in this repository.
