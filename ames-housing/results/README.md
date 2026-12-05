@@ -24,6 +24,19 @@ The four established portfolio figures and the full five-fold comparison table r
 
 The final model-selection scores in the archive are the mean five-fold log RMSE **0.12473** and pooled out-of-fold log RMSE **0.12568** for `LightGBM_rich_extra_trees`. The evaluation is used for model selection, not independent test performance. See the [project methods and limitations](../README.md#validation-scope-and-limitations).
 
+## Figure-to-notebook evidence map
+
+The four figures featured in the portfolio are not new analyses. This map records their archived source sections, data scope and units so a reviewer can connect the visual claims to the notebook and saved outputs.
+
+| Portfolio figure | Notebook and source section | Sample / units | Finding and scope |
+|---|---|---|---|
+| [SalePrice distribution](figures/eda_02_target_distribution.png) | [Notebook 01](../3-01_Data_Visualization_and_Feature_Analysis.ipynb), Section 3: Target Variable Distribution | 1,460 labelled sales; counts, USD and log1p prices | Skewness 1.883 → 0.121; supports using the transformed training target. |
+| [OOF error by actual-price quartile](figures/lgbm_09_price_group_errors.png) | [Notebook 02](../3-02_LightGBM_Model_Comparison_and_Final_Conclusion.ipynb), Section 8: Out-of-Fold Predictions and Residuals | 1,168 development rows; log RMSE and USD MAE | Q1 has the highest selected-model log RMSE (0.15754); Q4 has the largest dollar MAE (about $24,995). These are development diagnostics. |
+| [Full-data five-fold audit](figures/lgbm_16_full_data_audit.png) | [Notebook 02](../3-02_LightGBM_Model_Comparison_and_Final_Conclusion.ipynb), Section 12: Review of the Full-Data Five-Fold Results Used for Final Selection | 1,460 labelled sales across five fixed folds; log RMSE, fold standard deviation | Selected mean fold error 0.12473; rankings and fold variation are used for model selection, not independent testing. |
+| [Final TreeSHAP summary](figures/lgbm_21_final_treeshap_summary.png) | [Notebook 02](../3-02_LightGBM_Model_Comparison_and_Final_Conclusion.ipynb), Section 16: TreeSHAP Interpretation of the Final LightGBM | First 300 unlabelled test records; absolute and signed contributions in log-price units | `QualityTotalSF` has the largest mean absolute contribution; this describes fitted predictions, not causal effects. |
+
+The full five-criteria visual-design analyses are retained in the corresponding notebook Markdown.
+
 ## Figures
 
 The listed PNG files are unchanged copies of the archived research figures. They show summary statistics, model evaluation, feature importance, or non-identifying model contribution/sensitivity visualizations.

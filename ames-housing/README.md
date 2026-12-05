@@ -6,6 +6,8 @@ University of Macau · CISC7204 Data Science and Data Visualization · Class E, 
 
 This is a Team 04 case study in Yu Yishan’s personal data science portfolio. The [materials index](MATERIALS.md) identifies the course and technical artifacts. The [contribution note](CONTRIBUTIONS.md) describes my documented work as Team Scribe.
 
+**Project status:** the semester's team research and final course archive are complete. The public technical release is synchronized with the archive; independent external validation remains future work.
+
 This public repository is synchronized with the team's final course Project Archive. The two English notebooks retain the archived source code and Markdown, including the visual-design analyses. Their saved cell outputs are cleared for public release; selected non-identifying figures and model-level results are preserved separately in [results/](results/README.md). The full course archive is not republished here.
 
 ### Research question and objectives
@@ -88,13 +90,14 @@ The [Codebook](Codebook.md) describes the actual CSV fields, derived features an
 
 ## Installation and execution
 
-From the root of the personal project repository, place the downloaded CSVs in `ames-housing/2-Data sets/`, not alongside the notebooks, and open this project’s environment on macOS or Linux.
+Clone or download the [personal project repository](https://github.com/mc65661/data-science-project) and use Python 3.10 or newer, as specified by the modelling notebook. From the root of the cloned or downloaded repository, place the downloaded CSVs in `ames-housing/2-Data sets/`, not alongside the notebooks, and open this project’s environment on macOS or Linux.
 
 ```bash
 cd ames-housing
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m pip check
 python -m notebook
 ```
 
@@ -104,6 +107,7 @@ On Windows, run the following commands in PowerShell from the personal repositor
 cd ames-housing
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m notebook
 ```
 
@@ -112,7 +116,17 @@ Keep Jupyter’s kernel working directory at `ames-housing/`, the folder contain
 1. Run [3-01_Data_Visualization_and_Feature_Analysis.ipynb](3-01_Data_Visualization_and_Feature_Analysis.ipynb) for exploratory analysis, data checks and feature previews.
 2. Run [3-02_LightGBM_Model_Comparison_and_Final_Conclusion.ipynb](3-02_LightGBM_Model_Comparison_and_Final_Conclusion.ipynb) for preprocessing, candidate comparison, the five-fold audit, refitting, prediction export and TreeSHAP. The locally generated `6-output/lightgbm_final_submission.csv` contains 1,459 finite, positive dollar predictions in test-ID order, using `expm1` and a minimum of USD 1. The row-level file is not committed.
 
-The archived run recorded LightGBM 4.7.0, scikit-learn 1.9.0, pandas 3.0.3 and NumPy 2.4.6. Dependencies are listed in [requirements.txt](requirements.txt).
+The archived run recorded LightGBM 4.7.0, scikit-learn 1.9.0, pandas 3.0.3 and NumPy 2.4.6, as recorded in the [saved experiment summary](results/lightgbm_experiment_summary.json). [requirements.txt](requirements.txt) retains the original minimum dependency versions rather than claiming to be a fully pinned environment. Record the Python and package versions used in a new run (for example, with `python --version` and `python -m pip freeze`); platform and version differences can affect numerical results or runtimes.
+
+### Local verification checklist
+
+1. Confirm the notebook kernel is running from `ames-housing/` and both expected CSV names are present under `2-Data sets/`. The notebooks check input shapes (1,460 × 81 and 1,459 × 80), unique IDs and shared predictors.
+2. Check that the environment installs successfully and `pip check` reports no conflicting installed dependencies.
+3. Run the EDA notebook before the modelling notebook. The complete local run writes charts and evaluation outputs under `6-output/`; the public `results/` snapshot is not overwritten by the notebooks.
+4. Compare the new five-fold configuration table to the [archived table](results/full_cv_final_model_comparison.csv), distinguishing fold-mean and pooled OOF log RMSE. The archived values are 0.12473 and 0.12568 respectively; they are selection metrics, not guaranteed fresh-run values.
+5. Check the local prediction export has 1,459 unique test IDs in the original order with finite, positive USD predictions. Keep that file and other individual-record outputs local.
+
+The [figure-to-notebook evidence map](results/README.md#figure-to-notebook-evidence-map) connects each of the four portfolio charts to its notebook section, sample or split and metric units. The archive synchronization checked the public source cells, saved result files and paths; a complete fresh model run is not claimed.
 
 ## Validation scope and limitations
 
@@ -122,7 +136,7 @@ The five-fold evaluation supported model selection. The reused 20% split serves 
 
 ## Project status and future improvements
 
-The archived exploratory analysis, model comparison, figures and explanations document the team’s completed research. A future study could hold out later sales for temporal validation and investigate the larger dollar errors among expensive homes. The [materials index](MATERIALS.md) records where to review the other course artifacts and which links will be added when available.
+The archived exploratory analysis, model comparison, figures and explanations document the team's completed semester research. A future study could hold out later sales for temporal validation and investigate the larger dollar errors among expensive homes. The [materials index](MATERIALS.md) identifies the finalized materials, their public links and course-only access routes.
 
 ## Declaration of AI Use
 
@@ -136,4 +150,4 @@ The original team project repository address is recorded in the archived [9-GitH
 
 ## My individual contributions
 
-I prepared the first meeting minutes, compiled the APA reference list, maintained the shared folder and version record, and prepared the closing section of the presentation. [Individual contribution and learning note](CONTRIBUTIONS.md)
+As Team Scribe, I prepared Work Plan 01 and the first meeting minutes, compiled APA references, maintained the shared documentation and version record, and organized the English notebook explanations. With AI assistance, I led the assembly of the final archive, report and presentation, recorded the team demo, and prepared the closing presentation section. The underlying model development and research outputs remain team work. [Individual contribution and learning note](CONTRIBUTIONS.md)
