@@ -4,8 +4,12 @@ test.csv
 data_description.txt
 sample_submission.csv
 lightgbm_final_submission.csv
+holdout_errors.csv
 /data/
 /output/
+/6-output/
+/2-Data sets/*
+!/2-Data sets/README.md
 
 # Python, Jupyter and editor caches
 .venv/
@@ -16,6 +20,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .DS_Store
+__MACOSX/
+.idea/
 Thumbs.db
 *.log
 *.tmp

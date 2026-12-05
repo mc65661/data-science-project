@@ -1,0 +1,289 @@
+{
+  "title": "LightGBM-Based House Price Prediction in Ames, Iowa",
+  "seed": 42,
+  "selected_model": "LightGBM_rich_extra_trees",
+  "tuning_feature_specification": {
+    "engineered": true,
+    "encoding": "native"
+  },
+  "search_best_parameters": {
+    "learning_rate": 0.015,
+    "num_leaves": 8,
+    "max_depth": 3,
+    "min_child_samples": 5,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.5,
+    "colsample_bytree": 0.7,
+    "subsample": 0.9,
+    "n_estimators": 938,
+    "subsample_freq": 1
+  },
+  "final_model_parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 0.7,
+    "importance_type": "gain",
+    "learning_rate": 0.015,
+    "max_depth": 3,
+    "min_child_samples": 5,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 938,
+    "n_jobs": 2,
+    "num_leaves": 8,
+    "objective": null,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.5,
+    "subsample": 0.9,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 1,
+    "verbosity": -1,
+    "extra_trees": true
+  },
+  "development_ranking": [
+    "LightGBM_only_ensemble",
+    "LightGBM_linear_refined_2",
+    "SVR_tuned_reference",
+    "LightGBM_linear_leaves",
+    "LightGBM_linear_refined_1",
+    "LightGBM_linear_refined_6",
+    "LightGBM_seed_average",
+    "LightGBM_linear_refined_5",
+    "LightGBM_linear_refined_4",
+    "LightGBM_linear_refined_7",
+    "LightGBM_rich_extra_trees",
+    "LightGBM_tuned",
+    "SVR",
+    "LightGBM_linear_refined_3",
+    "LightGBM_rich_huber",
+    "LightGBM_rich_features",
+    "LightGBM_rich_target_encoding",
+    "LightGBM_rich_extra_4",
+    "HistGradientBoosting",
+    "LightGBM_rich_nonlinear_2",
+    "LightGBM_rich_nonlinear_4",
+    "GradientBoosting",
+    "LightGBM_rich_nonlinear_9",
+    "LightGBM_rich_nonlinear_18",
+    "ElasticNet",
+    "Ridge",
+    "LightGBM_features_native",
+    "LightGBM_features_onehot",
+    "LightGBM_baseline_ordinal",
+    "LightGBM_raw_onehot",
+    "RandomForest_tuned_reference",
+    "RandomForest",
+    "LinearRegression"
+  ],
+  "development_ensemble_members": [
+    "LightGBM_linear_refined_2",
+    "LightGBM_rich_extra_trees"
+  ],
+  "development_ensemble_weights": [
+    0.5,
+    0.5
+  ],
+  "development_best_reference": "HistGradientBoosting",
+  "development_selected_oof_log_rmse": 0.12063259318847137,
+  "full_selection_oof_log_rmse": 0.1256772244627319,
+  "full_selection_rank": 1,
+  "full_selection_ranking": [
+    "LightGBM_rich_extra_trees",
+    "LightGBM_tuned",
+    "LightGBM_rich_extra_4",
+    "LightGBM_rich_features",
+    "HistGradientBoosting",
+    "LightGBM_rich_nonlinear_2",
+    "LightGBM_rich_nonlinear_4",
+    "LightGBM_rich_nonlinear_9",
+    "GradientBoosting",
+    "LightGBM_rich_nonlinear_18",
+    "ElasticNet",
+    "LightGBM_only_ensemble",
+    "SVR_tuned_reference",
+    "Ridge",
+    "LightGBM_linear_refined_3",
+    "LightGBM_baseline_ordinal",
+    "LightGBM_linear_refined_7",
+    "LightGBM_linear_refined_4",
+    "LightGBM_linear_refined_6",
+    "RandomForest_tuned_reference",
+    "LightGBM_linear_refined_5",
+    "LightGBM_linear_refined_1",
+    "LightGBM_linear_refined_2",
+    "LinearRegression"
+  ],
+  "holdout": {
+    "LightGBM_baseline": {
+      "Log_RMSE": 0.13906653071415173,
+      "MAE_USD": 16698.642002415632,
+      "RMSE_USD": 29576.97824704942,
+      "R2_USD": 0.8859503991620663
+    },
+    "LightGBM_selected": {
+      "Log_RMSE": 0.1311504712770224,
+      "MAE_USD": 15350.391708729343,
+      "RMSE_USD": 27582.095107811587,
+      "R2_USD": 0.900816216939572
+    },
+    "LinearRegression": {
+      "Log_RMSE": 0.14443655674272513,
+      "MAE_USD": 15207.989164516077,
+      "RMSE_USD": 24600.33262657261,
+      "R2_USD": 0.9211016130225388
+    },
+    "Ridge": {
+      "Log_RMSE": 0.13116770685931836,
+      "MAE_USD": 15468.342568771275,
+      "RMSE_USD": 26601.316971831577,
+      "R2_USD": 0.9077444628140062
+    },
+    "ElasticNet": {
+      "Log_RMSE": 0.12607353965302476,
+      "MAE_USD": 14739.38501663443,
+      "RMSE_USD": 25133.8657497194,
+      "R2_USD": 0.9176421979376833
+    },
+    "RandomForest_tuned_reference": {
+      "Log_RMSE": 0.14266833636664086,
+      "MAE_USD": 16592.724143478245,
+      "RMSE_USD": 29326.522713102575,
+      "R2_USD": 0.887873747320387
+    },
+    "SVR_tuned_reference": {
+      "Log_RMSE": 0.1307513056619288,
+      "MAE_USD": 13972.468971190476,
+      "RMSE_USD": 22764.70360968117,
+      "R2_USD": 0.93243680693123
+    },
+    "GradientBoosting": {
+      "Log_RMSE": 0.13616003238759822,
+      "MAE_USD": 16010.133568572071,
+      "RMSE_USD": 28317.688291499973,
+      "R2_USD": 0.8954553628471266
+    },
+    "HistGradientBoosting": {
+      "Log_RMSE": 0.13448671329303377,
+      "MAE_USD": 15875.66234343929,
+      "RMSE_USD": 29177.55364948949,
+      "R2_USD": 0.8890099828908009
+    }
+  },
+  "full_audit": {
+    "LightGBM_selected": {
+      "Mean_log_RMSE": 0.124730711370918,
+      "Fold_SD": 0.015395271662450243
+    },
+    "HistGradientBoosting": {
+      "Mean_log_RMSE": 0.1261920062373405,
+      "Fold_SD": 0.01563222605751501
+    },
+    "SVR_tuned_reference": {
+      "Mean_log_RMSE": 0.12711451415217678,
+      "Fold_SD": 0.028403205125474843
+    },
+    "ElasticNet": {
+      "Mean_log_RMSE": 0.12769653067835285,
+      "Fold_SD": 0.024862928947953607
+    },
+    "GradientBoosting": {
+      "Mean_log_RMSE": 0.12782101785319785,
+      "Fold_SD": 0.020222216463881067
+    },
+    "Ridge": {
+      "Mean_log_RMSE": 0.13253847153022183,
+      "Fold_SD": 0.02506379697014237
+    },
+    "LightGBM_baseline": {
+      "Mean_log_RMSE": 0.13553739898211797,
+      "Fold_SD": 0.01915157549701004
+    },
+    "RandomForest_tuned_reference": {
+      "Mean_log_RMSE": 0.13790740238961474,
+      "Fold_SD": 0.018913760070075798
+    },
+    "LinearRegression": {
+      "Mean_log_RMSE": 0.13934852717332968,
+      "Fold_SD": 0.018756759092682974
+    }
+  },
+  "full_audit_fold_scores": {
+    "LightGBM_baseline": [
+      0.13906653071415173,
+      0.11766310709118175,
+      0.1701792615106928,
+      0.1323148125822617,
+      0.11846328301230197
+    ],
+    "LightGBM_selected": [
+      0.13055073673896972,
+      0.11303392409037158,
+      0.15082538279145685,
+      0.12265514353800468,
+      0.10658836969578721
+    ],
+    "LinearRegression": [
+      0.14443655674270545,
+      0.12751535838565603,
+      0.17180343547212168,
+      0.13672474580134242,
+      0.1162625394648229
+    ],
+    "Ridge": [
+      0.13116770685931842,
+      0.11855137179194848,
+      0.1810735502530321,
+      0.12027617899993245,
+      0.11162354974687765
+    ],
+    "ElasticNet": [
+      0.12607353965302498,
+      0.1150897576526056,
+      0.17582546049997383,
+      0.11512249048056176,
+      0.10637140510559806
+    ],
+    "SVR_tuned_reference": [
+      0.13075130566194532,
+      0.1128811382035099,
+      0.18037746180340428,
+      0.1117287772173308,
+      0.09983388787469363
+    ],
+    "RandomForest_tuned_reference": [
+      0.14322576490369304,
+      0.12177128645420847,
+      0.16863550000655836,
+      0.14132319690756778,
+      0.11458126367604604
+    ],
+    "GradientBoosting": [
+      0.13616003238759822,
+      0.10916062458037751,
+      0.16149546660963418,
+      0.12663946532097375,
+      0.1056495003674056
+    ],
+    "HistGradientBoosting": [
+      0.13448671329303377,
+      0.10882414293037106,
+      0.15128876971272637,
+      0.125005233225993,
+      0.1113551720245784
+    ]
+  },
+  "holdout_relative_rmse_change_pct": 5.692282245395642,
+  "top_permutation_features": [
+    "OverallQual",
+    "GrLivArea",
+    "TotalBsmtSF",
+    "Neighborhood",
+    "2ndFlrSF"
+  ],
+  "lightgbm_version": "4.7.0",
+  "sklearn_version": "1.9.0",
+  "pandas_version": "3.0.3",
+  "numpy_version": "2.4.6",
+  "note": "Full-data CV was used for final selection. All reported labelled-data metrics reuse development information and are not an external test. Final predictions come from LightGBM-only models."
+}

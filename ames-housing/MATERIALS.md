@@ -21,12 +21,12 @@ This index records where each project material can be reviewed. Course copies th
 | Material | Access |
 |---|---|
 | README, objectives, research methods and run instructions | [Project README](README.md) |
-| Dataset source and data description | [Project data section](README.md#data-access) and [official Kaggle files](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data?select=train.csv) |
-| Jupyter Notebooks and Cairo design analyses | [EDA notebook](01_数据可视化与特征分析.ipynb) and [model comparison notebook](02_LightGBM建模对比与最终结论.ipynb) |
+| Dataset source and data description | [Local data setup and dictionary notes](2-Data%20sets/README.md) · [Official Kaggle files](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data?select=train.csv) |
+| English Jupyter Notebooks and Cairo design analyses | [EDA notebook](3-01_Data_Visualization_and_Feature_Analysis.ipynb) · [Model comparison notebook](3-02_LightGBM_Model_Comparison_and_Final_Conclusion.ipynb). Source and Markdown match the final archive; saved cell outputs are cleared for public release. |
 | Codebook and requirements | [Codebook](Codebook.md) · [requirements.txt](requirements.txt) |
-| Research visualizations | [Four core figures](results/figures/) · [Figures and interpretations](README.md#results) |
-| Model evaluation and conclusions | [Five-fold results](results/full_cv_final_model_comparison.csv) · [Key findings and limitations](README.md#validation-scope-and-limitations) |
-| Full saved outputs and row-level prediction files | Course project archive. The public evaluation table reports model-level scores. |
+| Research visualizations | [Public figure inventory](results/README.md#figures) · [Four core figures and interpretations](README.md#results) |
+| Model evaluation and conclusions | [Archived research outputs](results/README.md) · [Five-fold results](results/full_cv_final_model_comparison.csv) · [Final conclusion](results/Final_Analysis_and_Conclusion.md) · [Key limitations](README.md#validation-scope-and-limitations) |
+| Full saved notebook outputs and individual-record predictions and diagnostics | Course project archive. The public copy includes model-level evaluation, tuning and feature-importance summaries and selected non-identifying figures only. Results created by notebook execution are local under `6-output/`. |
 
 ## Final deliverables
 
@@ -35,7 +35,7 @@ This index records where each project material can be reviewed. Course copies th
 | Final Project Archive | Course copy contains the full inputs, notebooks, output inventory and saved predictions. |
 | Final Report | Course copy contains group and course information. Public technical content is summarized in the [project README](README.md). |
 | Final Presentation PPT | Course copy contains group details and the team-photo slide. Public figure explanations are in the [portfolio](https://mc65661.github.io/data-science-portfolio/#visualizations). |
-| Team GitHub repository | Team link to be added once published. |
+| Team GitHub repository | [Original Team 04 repository](https://github.com/niejingxian57-blip/CISC7204-Class-E-Team-04), as recorded in the final archive's [GitHub URL note](9-GitHub_URL.md). |
 | Team Project Demo Video | Team video link to be added once it is recorded and cleared for sharing. |
 
 ## Individual work

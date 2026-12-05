@@ -1,94 +1,94 @@
 # Ames Housing project codebook
 
-Train contains 79 predictors, Id and SalePrice. Test has the same predictors and Id. See the supplied [data dictionary on Kaggle](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) for source category codes and structural NA definitions. This field index follows the actual CSV header order. Some fields stored as numbers are category codes.
+Train contains 79 predictors, Id and SalePrice. Test has the same predictors and Id. Obtain the source dictionary from Kaggle for source category codes and structural NA definitions, following the [data access and dictionary notes](2-Data%20sets/README.md). This field index follows the actual CSV header order. Some fields stored as numbers are category codes.
 
 ## Raw fields
 
 Types reflect the archived training CSV as read by pandas. Ratings stored as numbers remain numeric by this convention. MSSubClass and MoSold are promoted to categorical predictors by the feature builder.
 
-| Field | Role | Raw type |
-|---|---|---|
-| `Id` | Identifier | Numeric |
-| `MSSubClass` | Predictor | Numeric |
-| `MSZoning` | Predictor | Categorical |
-| `LotFrontage` | Predictor | Numeric |
-| `LotArea` | Predictor | Numeric |
-| `Street` | Predictor | Categorical |
-| `Alley` | Predictor | Categorical |
-| `LotShape` | Predictor | Categorical |
-| `LandContour` | Predictor | Categorical |
-| `Utilities` | Predictor | Categorical |
-| `LotConfig` | Predictor | Categorical |
-| `LandSlope` | Predictor | Categorical |
-| `Neighborhood` | Predictor | Categorical |
-| `Condition1` | Predictor | Categorical |
-| `Condition2` | Predictor | Categorical |
-| `BldgType` | Predictor | Categorical |
-| `HouseStyle` | Predictor | Categorical |
-| `OverallQual` | Predictor | Numeric |
-| `OverallCond` | Predictor | Numeric |
-| `YearBuilt` | Predictor | Numeric |
-| `YearRemodAdd` | Predictor | Numeric |
-| `RoofStyle` | Predictor | Categorical |
-| `RoofMatl` | Predictor | Categorical |
-| `Exterior1st` | Predictor | Categorical |
-| `Exterior2nd` | Predictor | Categorical |
-| `MasVnrType` | Predictor | Categorical |
-| `MasVnrArea` | Predictor | Numeric |
-| `ExterQual` | Predictor | Categorical |
-| `ExterCond` | Predictor | Categorical |
-| `Foundation` | Predictor | Categorical |
-| `BsmtQual` | Predictor | Categorical |
-| `BsmtCond` | Predictor | Categorical |
-| `BsmtExposure` | Predictor | Categorical |
-| `BsmtFinType1` | Predictor | Categorical |
-| `BsmtFinSF1` | Predictor | Numeric |
-| `BsmtFinType2` | Predictor | Categorical |
-| `BsmtFinSF2` | Predictor | Numeric |
-| `BsmtUnfSF` | Predictor | Numeric |
-| `TotalBsmtSF` | Predictor | Numeric |
-| `Heating` | Predictor | Categorical |
-| `HeatingQC` | Predictor | Categorical |
-| `CentralAir` | Predictor | Categorical |
-| `Electrical` | Predictor | Categorical |
-| `1stFlrSF` | Predictor | Numeric |
-| `2ndFlrSF` | Predictor | Numeric |
-| `LowQualFinSF` | Predictor | Numeric |
-| `GrLivArea` | Predictor | Numeric |
-| `BsmtFullBath` | Predictor | Numeric |
-| `BsmtHalfBath` | Predictor | Numeric |
-| `FullBath` | Predictor | Numeric |
-| `HalfBath` | Predictor | Numeric |
-| `BedroomAbvGr` | Predictor | Numeric |
-| `KitchenAbvGr` | Predictor | Numeric |
-| `KitchenQual` | Predictor | Categorical |
-| `TotRmsAbvGrd` | Predictor | Numeric |
-| `Functional` | Predictor | Categorical |
-| `Fireplaces` | Predictor | Numeric |
-| `FireplaceQu` | Predictor | Categorical |
-| `GarageType` | Predictor | Categorical |
-| `GarageYrBlt` | Predictor | Numeric |
-| `GarageFinish` | Predictor | Categorical |
-| `GarageCars` | Predictor | Numeric |
-| `GarageArea` | Predictor | Numeric |
-| `GarageQual` | Predictor | Categorical |
-| `GarageCond` | Predictor | Categorical |
-| `PavedDrive` | Predictor | Categorical |
-| `WoodDeckSF` | Predictor | Numeric |
-| `OpenPorchSF` | Predictor | Numeric |
-| `EnclosedPorch` | Predictor | Numeric |
-| `3SsnPorch` | Predictor | Numeric |
-| `ScreenPorch` | Predictor | Numeric |
-| `PoolArea` | Predictor | Numeric |
-| `PoolQC` | Predictor | Categorical |
-| `Fence` | Predictor | Categorical |
-| `MiscFeature` | Predictor | Categorical |
-| `MiscVal` | Predictor | Numeric |
-| `MoSold` | Predictor | Numeric |
-| `YrSold` | Predictor | Numeric |
-| `SaleType` | Predictor | Categorical |
-| `SaleCondition` | Predictor | Categorical |
-| `SalePrice` | Target | Numeric |
+| Field | Role | Raw type | Meaning |
+|---|---|---|---|
+| `Id` | Identifier | Numeric | Row identifier. Retained in export and excluded from modelling. |
+| `MSSubClass` | Predictor | Numeric | Identifies the type of dwelling involved in the sale. |
+| `MSZoning` | Predictor | Categorical | Identifies the general zoning classification of the sale. |
+| `LotFrontage` | Predictor | Numeric | Linear feet of street connected to property |
+| `LotArea` | Predictor | Numeric | Lot size in square feet |
+| `Street` | Predictor | Categorical | Type of road access to property |
+| `Alley` | Predictor | Categorical | Type of alley access to property |
+| `LotShape` | Predictor | Categorical | General shape of property |
+| `LandContour` | Predictor | Categorical | Flatness of the property |
+| `Utilities` | Predictor | Categorical | Type of utilities available |
+| `LotConfig` | Predictor | Categorical | Lot configuration |
+| `LandSlope` | Predictor | Categorical | Slope of property |
+| `Neighborhood` | Predictor | Categorical | Physical locations within Ames city limits |
+| `Condition1` | Predictor | Categorical | Proximity to various conditions |
+| `Condition2` | Predictor | Categorical | Proximity to various conditions (if more than one is present) |
+| `BldgType` | Predictor | Categorical | Type of dwelling |
+| `HouseStyle` | Predictor | Categorical | Style of dwelling |
+| `OverallQual` | Predictor | Numeric | Rates the overall material and finish of the house |
+| `OverallCond` | Predictor | Numeric | Rates the overall condition of the house |
+| `YearBuilt` | Predictor | Numeric | Original construction date |
+| `YearRemodAdd` | Predictor | Numeric | Remodel date (same as construction date if no remodeling or additions) |
+| `RoofStyle` | Predictor | Categorical | Type of roof |
+| `RoofMatl` | Predictor | Categorical | Roof material |
+| `Exterior1st` | Predictor | Categorical | Exterior covering on house |
+| `Exterior2nd` | Predictor | Categorical | Exterior covering on house (if more than one material) |
+| `MasVnrType` | Predictor | Categorical | Masonry veneer type |
+| `MasVnrArea` | Predictor | Numeric | Masonry veneer area in square feet |
+| `ExterQual` | Predictor | Categorical | Evaluates the quality of the material on the exterior |
+| `ExterCond` | Predictor | Categorical | Evaluates the present condition of the material on the exterior |
+| `Foundation` | Predictor | Categorical | Type of foundation |
+| `BsmtQual` | Predictor | Categorical | Evaluates the height of the basement |
+| `BsmtCond` | Predictor | Categorical | Evaluates the general condition of the basement |
+| `BsmtExposure` | Predictor | Categorical | Refers to walkout or garden level walls |
+| `BsmtFinType1` | Predictor | Categorical | Rating of basement finished area |
+| `BsmtFinSF1` | Predictor | Numeric | Type 1 finished square feet |
+| `BsmtFinType2` | Predictor | Categorical | Rating of basement finished area (if multiple types) |
+| `BsmtFinSF2` | Predictor | Numeric | Type 2 finished square feet |
+| `BsmtUnfSF` | Predictor | Numeric | Unfinished square feet of basement area |
+| `TotalBsmtSF` | Predictor | Numeric | Total square feet of basement area |
+| `Heating` | Predictor | Categorical | Type of heating |
+| `HeatingQC` | Predictor | Categorical | Heating quality and condition |
+| `CentralAir` | Predictor | Categorical | Central air conditioning |
+| `Electrical` | Predictor | Categorical | Electrical system |
+| `1stFlrSF` | Predictor | Numeric | First Floor square feet |
+| `2ndFlrSF` | Predictor | Numeric | Second floor square feet |
+| `LowQualFinSF` | Predictor | Numeric | Low quality finished square feet (all floors) |
+| `GrLivArea` | Predictor | Numeric | Above grade (ground) living area square feet |
+| `BsmtFullBath` | Predictor | Numeric | Basement full bathrooms |
+| `BsmtHalfBath` | Predictor | Numeric | Basement half bathrooms |
+| `FullBath` | Predictor | Numeric | Full bathrooms above grade |
+| `HalfBath` | Predictor | Numeric | Half baths above grade |
+| `BedroomAbvGr` | Predictor | Numeric | Bedrooms above grade. |
+| `KitchenAbvGr` | Predictor | Numeric | Kitchens above grade. |
+| `KitchenQual` | Predictor | Categorical | Kitchen quality |
+| `TotRmsAbvGrd` | Predictor | Numeric | Total rooms above grade (does not include bathrooms) |
+| `Functional` | Predictor | Categorical | Home functionality (Assume typical unless deductions are warranted) |
+| `Fireplaces` | Predictor | Numeric | Number of fireplaces |
+| `FireplaceQu` | Predictor | Categorical | Fireplace quality |
+| `GarageType` | Predictor | Categorical | Garage location |
+| `GarageYrBlt` | Predictor | Numeric | Year garage was built |
+| `GarageFinish` | Predictor | Categorical | Interior finish of the garage |
+| `GarageCars` | Predictor | Numeric | Size of garage in car capacity |
+| `GarageArea` | Predictor | Numeric | Size of garage in square feet |
+| `GarageQual` | Predictor | Categorical | Garage quality |
+| `GarageCond` | Predictor | Categorical | Garage condition |
+| `PavedDrive` | Predictor | Categorical | Paved driveway |
+| `WoodDeckSF` | Predictor | Numeric | Wood deck area in square feet |
+| `OpenPorchSF` | Predictor | Numeric | Open porch area in square feet |
+| `EnclosedPorch` | Predictor | Numeric | Enclosed porch area in square feet |
+| `3SsnPorch` | Predictor | Numeric | Three season porch area in square feet |
+| `ScreenPorch` | Predictor | Numeric | Screen porch area in square feet |
+| `PoolArea` | Predictor | Numeric | Pool area in square feet |
+| `PoolQC` | Predictor | Categorical | Pool quality |
+| `Fence` | Predictor | Categorical | Fence quality |
+| `MiscFeature` | Predictor | Categorical | Miscellaneous feature not covered in other categories |
+| `MiscVal` | Predictor | Numeric | $Value of miscellaneous feature |
+| `MoSold` | Predictor | Numeric | Month Sold (MM) |
+| `YrSold` | Predictor | Numeric | Year Sold (YYYY) |
+| `SaleType` | Predictor | Categorical | Type of sale |
+| `SaleCondition` | Predictor | Categorical | Condition of sale |
+| `SalePrice` | Target | Numeric | Observed transaction price in USD. Training only. |
 
 ## Notebook 02 feature engineering
 
@@ -124,4 +124,5 @@ Area sums represent enclosed or outdoor building space, age variables represent 
 
 ## Target and export
 
-Training target is log1p of SalePrice. The final export uses expm1 and clips predictions to at least USD 1. In `output/lightgbm_final_submission.csv`, `Id` comes directly from the test input and `SalePrice` is a prediction. The file preserves test row order.
+Training target is log1p of SalePrice. The final export uses expm1 and clips predictions to at least USD 1. In `6-output/lightgbm_final_submission.csv`, `Id` comes directly from the test input and `SalePrice` is a prediction. The file preserves test row order.
+
